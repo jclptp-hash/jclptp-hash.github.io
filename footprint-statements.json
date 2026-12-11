@@ -1,0 +1,102 @@
+{
+  "file": "/home/whateveryousayman/free-thought/riemann-footprint/src/lean/src/Statements.lean",
+  "targets": [
+    {
+      "name": "RiemannZetaZerosOnLine",
+      "kind": "def",
+      "lines": [
+        3,
+        5
+      ],
+      "signature": "def RiemannZetaZerosOnLine : Prop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependencies": [],
+      "closure": [
+        "RiemannZetaZerosOnLine"
+      ],
+      "closure_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DirichletLNonvanishingRightOfHalf",
+      "kind": "def",
+      "lines": [
+        6,
+        9
+      ],
+      "signature": "def DirichletLNonvanishingRightOfHalf : Prop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependencies": [],
+      "closure": [
+        "DirichletLNonvanishingRightOfHalf"
+      ],
+      "closure_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DirichletLZerosOnLine",
+      "kind": "def",
+      "lines": [
+        10,
+        13
+      ],
+      "signature": "def DirichletLZerosOnLine : Prop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependencies": [],
+      "closure": [
+        "DirichletLZerosOnLine"
+      ],
+      "closure_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "PrimitiveDirichletLZerosOnLine",
+      "kind": "def",
+      "lines": [
+        14,
+        16
+      ],
+      "signature": "def PrimitiveDirichletLZerosOnLine : Prop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependencies": [],
+      "closure": [
+        "PrimitiveDirichletLZerosOnLine"
+      ],
+      "closure_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "caveats": [
+    "Lexical matching is a first pass: it can miss notation/macros/instance arguments and can over-report names in comments or strings.",
+    "Axioms are those reported by Lean's #print axioms for each declaration; the closure is the union over the lexical graph.",
+    "This is triage, not a proof of semantic dependence. For a rigorous footprint, use the elaborator or a dedicated dependency analysis."
+  ]
+}

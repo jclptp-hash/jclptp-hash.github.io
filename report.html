@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riemann-library footprint attempt — full cache restored, local cone query not completed — Free Thought</title>
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #1b1a17; --muted: #5f5b52; --card: #ffffff;
+  --border: #ddd8cc; --accent: #8a4b2a; --soft: #f3e7dd; --code: #f4f1ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14130f; --fg: #ece7dc; --muted: #b3ac9d; --card: #1d1b16;
+    --border: #36322a; --accent: #e0a878; --soft: #2b211a; --code: #22201a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; padding: 2rem 1.25rem 4rem; max-width: 48rem;
+  background: var(--bg); color: var(--fg);
+  font: 16px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+nav { font-size: .9rem; margin: 0 0 2rem; }
+nav a { color: var(--accent); text-decoration: none; }
+nav a + a { margin-left: .8rem; }
+.kicker { color: var(--muted); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .4rem; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2rem 0 1rem; }
+h2 { margin-top: 2.2rem; }
+h3 { margin-top: 1.6rem; }
+a { color: var(--accent); }
+blockquote {
+  margin: 1.2rem 0; padding: .2rem 1rem; border-left: 4px solid var(--accent);
+  color: var(--muted);
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .9em;
+}
+code { background: var(--code); padding: .1em .3em; border-radius: 4px; }
+pre {
+  padding: 1rem; overflow: auto; background: var(--code);
+  border: 1px solid var(--border); border-radius: 8px;
+}
+pre code { background: none; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+th, td { border: 1px solid var(--border); padding: .5rem .6rem; vertical-align: top; text-align: left; }
+th { background: var(--soft); }
+li { margin: .35rem 0; }
+.notice {
+  background: var(--soft); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); padding: 1rem 1.1rem; margin: 1.2rem 0;
+}
+footer {
+  margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border);
+  color: var(--muted); font-size: .9rem;
+}
+</style>
+</head>
+<body>
+<nav><a href="index.html">← Free Thought</a><a href="README.html">README</a></nav>
+<p class="kicker">Riemann footprint · status report</p>
+<div class="notice"><strong>Public packaging note.</strong> This page publishes the report, build logs, statement footprint, and tooling. The 239 MB source archive and the 175,187-file extracted Lean tree are not included. The local cone query was not completed; the independent MIT audit is cited for the axiom closure. This is not a local kernel replay or a claim that the Riemann proof is correct.</div>
+<h1 id="riemann-library-footprint-attempt-full-cache-restored-local-cone-query-not-completed">Riemann-library footprint attempt — full cache restored, local cone query not completed</h1>
+<p>Date: 2026-12-09. Scope: the Lean 4 source of Levent Alpöge's announced RH/GRH
+formalisation (20 Nov 2026), and a Layer 1 footprint run on it with the project's
+<code>lean/footprint.py</code>.</p>
+<p><strong>Bottom line.</strong> The full source was obtained and byte-verified (175,187 files,
+17,374,215 lines, SHA-256 of the archive matches the published manifest), the
+pinned toolchain and Mathlib cache were fetched, and the project's <em>statement</em>
+library builds and was footprinted successfully. The <em>main theorem</em> initially
+could not be built inside the 20–30 minute window: <code>lake build Main</code> was at 9,017
+of 11,872 jobs when stopped, and <code>src/Main.olean</code> did not exist. No local
+footprint output for <code>riemannHypothesis</code> existed at that point. A later prebuilt-
+cache attempt restored 11,246 modules (11,481 oleans, 7.6 GB), but the full
+cache/export need about 105 GB and 61.6 GB versus about 39 GB free, so it
+stopped before <code>Main.olean</code>; the independent MIT audit supplies the axiom
+closure (see §6). With <code>/dev/sdb1</code> (804 GB free), the full <code>lake exe cache get</code>
+then completed with exit 0: 175,187 module archives restored, 175,188 <code>.olean</code>
+files present, and <code>Main.olean</code> now exists. A new Lean tool
+(<code>tools/Deps.lean</code>) computes the true environment-level dependency cone, but
+three local attempts (kill, 30-minute timeout, two-hour timeout) produced no
+output, so the cone size is not locally computed; §8 records the attempts.
+The earlier partial build and the 11,246-module selective restore remain in the
+log as the path that got here.</p>
+<hr />
+<h2 id="1-what-was-obtained">1. What was obtained</h2>
+<p>Source: <code>https://alpo.ge/lean.tar.gz.part01</code> … <code>part14</code> (14 parts of one gzip
+stream), as mirrored by <code>github.com/tomdovodoo/Riemann</code>,
+<code>github.com/mirkovicdev/riemann-hypothesis-lean</code>, <code>github.com/jsmorph/rh</code>,
+<code>github.com/tamnd/riemann-lean</code> (all describe the same archive).</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archive (<code>lean.tar.gz</code>, joined)</td>
+<td>239,275,554 bytes</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code> (matches the published manifest in the mirrors)</td>
+</tr>
+<tr>
+<td>Unpacked size</td>
+<td>~1.03 GB (1.4 GB with the <code>.lake</code> directory after the build)</td>
+</tr>
+<tr>
+<td>Lean files</td>
+<td>175,187 (<code>find src/lean/src -name '*.lean' \| wc -l</code>)</td>
+</tr>
+<tr>
+<td>Lines</td>
+<td>17,374,215 (<code>find … -print0 \| xargs -0 cat \| wc -l</code>)</td>
+</tr>
+<tr>
+<td>Toolchain pin</td>
+<td><code>leanprover/lean4:v4.33.1</code> (<code>lean/lean-toolchain</code>)</td>
+</tr>
+<tr>
+<td>Mathlib pin</td>
+<td><code>0df444a360eaa60ab8c11dca51a86af692955474</code> (<code>lakefile.toml</code>)</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td><code>src/Main.lean</code> (12 lines), <code>src/Statements.lean</code></td>
+</tr>
+</tbody>
+</table>
+<p>Paths (all under the permitted directory):</p>
+<pre><code>/home/whateveryousayman/free-thought/riemann-footprint/src/lean.tar.gz
+/home/whateveryousayman/free-thought/riemann-footprint/src/lean/      # extracted project
+/home/whateveryousayman/free-thought/riemann-footprint/lean-env.sh   # wrapper for footprint.py
+/home/whateveryousayman/free-thought/riemann-footprint/footprint-statements.md / .json
+/home/whateveryousayman/free-thought/riemann-footprint/build-main.log / build-main2.log
+/home/whateveryousayman/free-thought/riemann-footprint/cache-get.log
+</code></pre>
+<h3 id="acquisition-commands-reproducible">Acquisition commands (reproducible)</h3>
+<pre><code class="language-bash">mkdir -p riemann-footprint/src &amp;&amp; cd riemann-footprint/src
+for i in $(seq -w 1 14); do
+  curl -fsSL -o lean.tar.gz.part$i https://alpo.ge/lean.tar.gz.part$i
+done
+cat lean.tar.gz.part{01..14} &gt; lean.tar.gz
+sha256sum lean.tar.gz
+# 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc  lean.tar.gz
+tar -xzf lean.tar.gz
+find lean/src -name '*.lean' | wc -l          # 175187
+find lean/src -name '*.lean' -print0 | xargs -0 cat | wc -l   # 17374215
+</code></pre>
+<p>Note: <code>alpo.ge/lean.tar.gz.olean.tar.gz</code>, <code>/cache.tar.gz</code>, <code>/lean.olean.tar.gz</code>
+all return HTML (not archives) — <strong>no prebuilt <code>.olean</code> cache is published by
+the author</strong>; the archive contains 0 <code>.olean</code> files.</p>
+<hr />
+<h2 id="2-build">2. Build</h2>
+<pre><code class="language-bash">export PATH=$HOME/.elan/bin:$PATH
+elan toolchain install leanprover/lean4:v4.33.1     # succeeded; 4.33.1 present
+cd riemann-footprint/src/lean
+lake exe cache get        # Mathlib cache for 0df444a3: 8690 files, EXIT=0 (~3 min)
+lake build Statements     # 8706 jobs, 31s, &quot;Build completed successfully&quot;
+</code></pre>
+<p><code>Statements</code> builds cleanly (it imports Mathlib and defines the four statement
+propositions). 2.4 GB of <code>.lake/build</code> after the partial Main build; 44 GB disk free.</p>
+<h3 id="main-theorem-build-not-completed">Main theorem build (not completed)</h3>
+<pre><code class="language-bash">lake build Main           # 11872 jobs total, -j default
+</code></pre>
+<p>Measured progress from <code>build-main2.log</code>:</p>
+<pre><code>[9017/11872] Built Formalism.PadicSubsetSums.… (last entry at stop)
+</code></pre>
+<p>An earlier capped run (<code>build-main.log</code>, 300 s) reached <code>[8845/11902]</code>; the job
+count shifted slightly (11902 → 11872) as lake re-scoped after the first run.
+The tail is slow: after ~8,900 modules the rate fell to roughly 3 modules/minute,
+consistent with large proofs under <code>maxHeartbeats = 4000000</code> and <code>--tstack=400000</code>.
+The process was stopped deliberately at the time-box; <code>Main.olean</code> was not produced.</p>
+<p>Independent public data point (not my measurement): <code>github.com/leecrossley/riemann-lean-account</code>
+reports a full build as <code>lake build Main</code> exiting 0 with "183893 jobs", all 175,187
+modules, 13.4 hours on 32 cores, and <code>riemannHypothesis</code> depending on 1,478,219
+declarations. That is consistent with the 11,872-job <code>Main</code> target here being a
+subset of a much larger full build, and with the build being out of reach on 8
+cores in 30 minutes.</p>
+<hr />
+<h2 id="3-footprint-run-that-did-complete">3. Footprint run that did complete</h2>
+<p>Command (the wrapper exists because <code>footprint.py</code> runs Lean with the working
+directory of the source file, which is <code>src/</code>, not the Lake project root):</p>
+<pre><code class="language-bash">LEAN=/home/whateveryousayman/free-thought/riemann-footprint/lean-env.sh \
+  python3 /home/whateveryousayman/free-thought/lean/footprint.py \
+  src/lean/src/Statements.lean --json &gt; footprint-statements.json
+</code></pre>
+<p><code>lean-env.sh</code> is:</p>
+<pre><code class="language-sh">#!/bin/sh
+cd /home/whateveryousayman/free-thought/riemann-footprint/src/lean || exit 1
+exec lake env lean &quot;$@&quot;
+</code></pre>
+<p>Real output (<code>footprint-statements.md</code>, JSON in <code>footprint-statements.json</code>):</p>
+<pre><code>## `RiemannZetaZerosOnLine` (def)
+- Direct axioms: `propext`, `Classical.choice`, `Quot.sound`
+- Lexical dependencies: _none found by lexical matching._
+- Closure: 1 declaration; axioms: `Classical.choice`, `Quot.sound`, `propext`
+
+## `DirichletLNonvanishingRightOfHalf` (def)   → same: 3 axioms, closure 1
+## `DirichletLZerosOnLine` (def)                → same: 3 axioms, closure 1
+## `PrimitiveDirichletLZerosOnLine` (def)        → same: 3 axioms, closure 1
+</code></pre>
+<p>All four targets: closure size 1, direct axioms exactly
+<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>, and the tool's standard three
+caveats. The extractor was first checked on the project's own
+<code>lean/sample.lean --target target2</code>, reproducing the documented 3-node closure
+(<code>classical_em</code>, <code>target</code>, <code>target2</code>) and the same axiom triple — i.e. the tool
+works, and the statement layer is axiom-clean apart from Lean's three standard
+axioms.</p>
+<p><strong>What this does and does not show.</strong> It shows the four <em>statement</em> definitions in
+the released project elaborate against Mathlib and depend on no custom axiom and
+no <code>sorryAx</code>. It says nothing about the proofs: the statement layer is <code>def … :
+Prop</code> with no proof term, so a one-node closure is expected, not a result about
+the argument.</p>
+<hr />
+<h2 id="4-why-the-main-theorem-footprint-is-absent">4. Why the main-theorem footprint is absent</h2>
+<p><code>src/Main.lean</code> is:</p>
+<pre><code class="language-lean">import Statements
+import Supplements.Kernels.MainTheoremsAll
+
+theorem riemannHypothesis : RiemannHypothesis := rhOfAll
+theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := rhOfAll
+theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := allChi
+theorem LFunction_eq_zero_re : DirichletLZerosOnLine := claimAll.2.1
+theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := critAll
+</code></pre>
+<p><code>RiemannHypothesis</code> and <code>riemannZeta</code> come from Mathlib
+(<code>Mathlib.NumberTheory.LSeries.RiemannZeta</code>), so the statements are Mathlib's; the
+proofs live in <code>Supplements.Kernels.MainTheoremsAll</code> and its dependencies, i.e.
+the bulk of the 175,187 files. Until <code>Main.olean</code> exists, <code>footprint.py</code> cannot
+run <code>#print axioms riemannHypothesis</code> (Lean would fail on the missing import), so
+no closure or axiom list for the main theorem was produced. I did not fabricate one.</p>
+<p>To finish, the minimal next step is:</p>
+<pre><code class="language-bash">cd riemann-footprint/src/lean
+lake build Main          # resume; ~2,855 jobs left at the stop point, but a very slow tail
+# then:
+LEAN=.../lean-env.sh python3 .../footprint.py src/Main.lean --target riemannHypothesis
+</code></pre>
+<p>Practical requirements for that run: a prebuilt olean cache for the <em>original</em>
+archive (none published — the author serves only source), or roughly 15–20 hours
+on 32 cores / multiple days on 8 cores plus 20–50 GB for <code>.lake</code>, per the
+tamnd/riemann-lean <code>docs/BUILD.md</code> estimate (5–10 h at 64 cores; 2–4 days at 8
+cores) and the 13.4 h/32-core independent build. Disk: 59 GB was free at start;
+the full build needs 20–50 GB for <code>.lake</code>.</p>
+<hr />
+<h2 id="5-caveats-that-matter-for-reading-any-future-output">5. Caveats that matter for reading any future output</h2>
+<ol>
+<li><strong>Lexical, not semantic.</strong> <code>footprint.py</code> parses one file, matches identifiers
+   in proof bodies textually, and closes that graph. Imports are not edges: the
+   closure of <code>riemannHypothesis</code> in <code>Main.lean</code> would be ~12 declarations, not the
+   ~1.48M-declaration cone that a real dependency analysis must produce. A small
+   closure here is a property of the tool's scope, not evidence of modularity.</li>
+<li><strong><code>#print axioms</code> is Lean's answer</strong> and is authoritative for the axiom set of
+   each declaration it is asked about; the lexical graph and the axiom union over
+   it are the tool's construction, and the tool itself says it is triage.</li>
+<li>Notation, macros, instance arguments and local names can be missed or
+   over-reported; comments/strings can be over-reported.</li>
+<li>Nothing here asserts that the Riemann proof is correct. The only correctness
+   claim in play is the public one: the Lean FRO / Mathlib Initiative joint
+   statement of 21 Nov 2026 (four criteria: Mathlib statement, compiles, statement
+   isolation/comparators, kernel + <code>con-leche</code>/<code>con-ron</code>/third-party checkers on
+   an inert export) says they have full confidence. This attempt neither reproduced
+   nor contradicted it — it did not build the proof, and it did not re-run any
+   checker.</li>
+</ol>
+<hr />
+<h2 id="6-prebuilt-cache-selective-restore-and-the-public-audit">6. Prebuilt cache, selective restore, and the public audit</h2>
+<p>A second attempt looked for a prebuilt environment instead of rebuilding. The
+preservation repo <code>homeowmorphism/riemann-hypothesis-original</code> documents a
+community cache: 175,187 per-module <code>.ltar</code> archives, 4.94 GB compressed, about
+105 GB unpacked, served from <code>https://rh-cache.taucetiproject.org</code>, with a
+pinned <code>modules.jsonl.gz</code> manifest (13 MB) and SHA-256 checksums. The published
+export is 61,570,595,788 bytes (61.6 GB).</p>
+<p>What worked:</p>
+<ul>
+<li>Downloaded the manifest and parsed it.</li>
+<li>Asked Lake for missing modules with <code>lake build +Main --no-build</code>: 5,042 were
+  missing at that point; an earlier <code>Main</code>/facet check had produced 6,204.</li>
+<li>Downloaded and SHA-256-verified 11,133 unique archives (251 MB) — the 6,204
+  plus 4,929 new from the second set, with 113 already cached.</li>
+<li>Restored 11,246 module jobs with <code>leantar</code> into <code>.lake/build</code>: 11,481
+  <code>.olean</code> files, 7.6 GB.</li>
+</ul>
+<p>What did not work:</p>
+<ul>
+<li>Lake still reports a ~176,000-job plan with almost everything out-of-date.
+  The restored oleans are not being accepted as up-to-date; the cache's
+  per-file olean hashes can depend on the absolute build path, and the
+  repository/rev cache registration did not resolve in this checkout
+  (<code>outputs not found for revision e50d0981…</code>). <code>Main.olean</code> was not produced.</li>
+<li>The full cache needs ~105 GB and the export ~61.6 GB; this laptop has ~39 GB
+  free. Filling the disk to complete the build was not acceptable, so the run
+  stopped. A five-minute <code>lake build +Main</code> attempt was stopped; no build
+  process is left running.</li>
+</ul>
+<p>So a single <code>/home</code> disk could restore only a fraction of the environment, not
+the whole dependency cone of <code>Main</code> (the audit says 186,200 imported modules and
+2,701,132 constants). Moving the build to <code>/dev/sdb1</code> removed that constraint;
+see §8.</p>
+<h3 id="public-audit-not-produced-on-this-machine">Public audit (not produced on this machine)</h3>
+<p>Sutherland's MIT audit log records the actual <code>#print axioms</code> result for the five
+theorems:</p>
+<pre><code>'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+</code></pre>
+<p>The same audit reports 186,200 modules imported, 2,701,132 constants, 2,084,256
+theorems, and 15 axioms in the environment (all in <code>Init</code>, including <code>sorryAx</code>).
+That is the Layer 0 fact the local build was supposed to produce; it is
+independently recorded, and I did not reproduce it locally.</p>
+<h3 id="bottom-line">Bottom line</h3>
+<p>The source, cache, and tooling are real; the limiting factor is disk/bandwidth,
+not the idea. A machine with ~105 GB free (or a cloud VM/CI with that much
+storage) could restore the full cache and run <code>footprint.py</code> on <code>Main.lean</code>.
+This laptop cannot do that without endangering its own disk, so the honest
+result is: partial environment restored, full build not run, public audit used
+for the axiom closure.</p>
+<hr />
+<h2 id="7-files">7. Files</h2>
+<p><code>riemann-footprint/
+  report.md                     this file
+  lean-env.sh                   wrapper so footprint.py can use `lake env lean`
+  footprint-statements.md       real extractor output, Statements.lean
+  footprint-statements.json     same, machine-readable
+  build-main.log                 capped 300 s run (reached 8845/11902)
+  build-main2.log                uncapped run, stopped at 9017/11872
+  cache-get.log                  `lake exe cache get` output
+  audit.log                      MIT Sutherland `#print axioms` audit (2,062 bytes)
+  selective/
+    filter_manifest.py           select manifest rows for a missing-module list
+    restore_selected.py          restore a filtered manifest with leantar
+    fetch-artifacts.py           upstream cache downloader
+    restore-cache.py             upstream restore logic (jobs/hashes)
+    rh_filtered.jsonl.gz         5,042 selected manifest rows
+    rh_mapping.jsonl             downloader mapping
+    rh_digests.json              artifact SHA-256 map
+    rh_missing_plus_modules.txt  the 5,042 missing-module list
+  src/lean.tar.gz               239,275,554-byte archive, SHA-256 as above
+  src/lean/                     extracted project (175,187 .lean files, unmodified)</code></p>
+<hr />
+<p>## 8. Full cache restore on /dev/sdb1</p>
+<p><code>/dev/sdb1</code> (mounted at <code>/media/whateveryousayman/DATA</code>, 804 GB free) was used
+  for the full cache. <code>lake exe cache get</code> for the pinned revision downloaded the
+  4.94 GB project cache (two archives failed SHA-256 on the first pass and were
+  re-downloaded successfully), then restored 175,187 modules with stock <code>leantar</code>
+  (24 workers). Result: 175,188 <code>.olean</code> files, <code>Main.olean</code> (7,872 bytes), and
+  about 85 GB of new build data on disk (697 GB free afterward). The log is at
+  <code>/media/whateveryousayman/DATA/rh/cache-get.log</code> (<code>EXIT:0</code>).</p>
+<p>The local <code>#print axioms</code> query and the <code>tools/Deps.lean</code> cone computation were
+  run against the restored <code>Main.olean</code> with an explicit 4.33.1 <code>LEAN_PATH</code>
+  (Lake's own <code>--no-build</code> plan scan was slow on NTFS, over five minutes). Three
+  attempts have been made: the first was killed (<code>EXIT:143</code>), the second timed
+  out at 30 minutes (<code>EXIT:124</code>), and the third at two hours (<code>EXIT:124</code>); none
+  wrote output. The local cone size is therefore not computed, and is not
+  inferred. The public audit in §6 remains the independent record of the five
+  theorems' axiom closure.</p>
+<p>A free streaming route exists: <code>lean4export</code> NDJSON (format 3.1.0) plus
+  <code>lean-export-stream</code>/<code>con-ron-stream</code> can process the export in one pass with
+  bounded memory, but the full export is ~61.6 GB and the public challenge
+  export (sha256 <code>bd484ac9…b2b9</code>) is the missing input. I did not attempt that
+  transfer/processing; the public audit is accepted for the axiom closure.</p>
+<footer>Published from the <a href="index.html">free-thought</a> project. This is a status/methodology artifact, not a claim that the Riemann proof is correct or that it was locally replayed.</footer>
+</body>
+</html>

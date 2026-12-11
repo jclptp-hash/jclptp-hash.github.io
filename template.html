@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof-digest submission template (proposed v0.1) — Free Thought</title>
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #1b1a17; --muted: #5f5b52; --card: #ffffff;
+  --border: #ddd8cc; --accent: #8a4b2a; --soft: #f3e7dd; --code: #f4f1ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14130f; --fg: #ece7dc; --muted: #b3ac9d; --card: #1d1b16;
+    --border: #36322a; --accent: #e0a878; --soft: #2b211a; --code: #22201a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; padding: 2rem 1.25rem 4rem; max-width: 48rem;
+  background: var(--bg); color: var(--fg);
+  font: 16px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+nav { font-size: .9rem; margin: 0 0 2rem; }
+nav a { color: var(--accent); text-decoration: none; }
+nav a + a { margin-left: .8rem; }
+.kicker { color: var(--muted); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .4rem; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2rem 0 1rem; }
+h2 { margin-top: 2.2rem; }
+h3 { margin-top: 1.6rem; }
+a { color: var(--accent); }
+blockquote {
+  margin: 1.2rem 0; padding: .2rem 1rem; border-left: 4px solid var(--accent);
+  color: var(--muted);
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .9em;
+}
+code { background: var(--code); padding: .1em .3em; border-radius: 4px; }
+pre {
+  padding: 1rem; overflow: auto; background: var(--code);
+  border: 1px solid var(--border); border-radius: 8px;
+}
+pre code { background: none; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+th, td { border: 1px solid var(--border); padding: .5rem .6rem; vertical-align: top; text-align: left; }
+th { background: var(--soft); }
+li { margin: .35rem 0; }
+.notice {
+  background: var(--soft); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); padding: 1rem 1.1rem; margin: 1.2rem 0;
+}
+footer {
+  margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border);
+  color: var(--muted); font-size: .9rem;
+}
+</style>
+</head>
+<body>
+<nav><a href="index.html">← Free Thought</a><a href="README.html">README</a></nav>
+<p class="kicker">Submission template · proposed v0.1</p>
+<div class="notice"><strong>Proposed, not adopted.</strong> This is a submission template for authors and reviewers; it is not a finding about the Riemann proof.</div>
+<h1 id="proof-digest-submission-template-proposed-v01">Proof-digest submission template (proposed v0.1)</h1>
+<p>Author fills; reviewer ticks. <strong>Proposed, not adopted.</strong> Layers: <strong>0 certificate</strong> (true and right statement?), <strong>1 footprint</strong> (what it rests on?), <strong>2 narrative</strong> (human usable?).</p>
+<h2 id="1-metadata">1. Metadata</h2>
+<ul>
+<li><strong>Claim (one sentence, exact statement):</strong> <code>____________________</code></li>
+<li><strong>Author / accountability:</strong> name, affiliation, email; human signer: <code>__________</code></li>
+<li><strong>AI assistance:</strong> model/version/date <code>__________</code>; what it did (prove / formalize / draft / summarize) <code>__________</code>; human review time <code>__________</code>; unverified AI claims <code>__________</code></li>
+<li><strong>Source / archive:</strong> URL or DOI <code>__________</code>; commit/hash <code>__________</code>; deposit (Zenodo/OSF/arXiv) <code>__________</code>; size/license <code>__________</code></li>
+<li><strong>Status:</strong> ☐ preprint ☐ submitted ☐ peer-reviewed ☐ certified by named body <code>__________</code></li>
+</ul>
+<h2 id="2-layer-0-certificate-p-pass-f-fail-u-unknown-evidence-required">2. Layer 0 — Certificate (P pass / F fail / U unknown; evidence required)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Check</th>
+<th>P/F/U</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td><strong>Statement identity.</strong> Proved statement is authoritative — Mathlib's <code>RiemannHypothesis</code>/<code>FermatLastTheorem</code>, expert-vetted — not a paraphrase or special case; custom statements need expert sign-off.</td>
+<td>☐ P ☐ F ☐ U</td>
+<td>module/declaration <code>__________</code>; custom sign-off <code>__________</code></td>
+</tr>
+<tr>
+<td>0.2</td>
+<td><strong>Build from inert export.</strong> Clean checkout, no local patches, build log; a non-author reproduces it.</td>
+<td>☐ P ☐ F ☐ U</td>
+<td>command <code>__________</code>; log hash <code>__________</code>; reproducer <code>__________</code></td>
+</tr>
+<tr>
+<td>0.3</td>
+<td><strong>Environment / versions.</strong> Lean toolchain, Mathlib commit, platform, OS, container/lockfile.</td>
+<td>☐ P ☐ F ☐ U</td>
+<td>Lean <code>___</code> / Mathlib <code>___</code> / platform <code>___</code></td>
+</tr>
+<tr>
+<td>0.4</td>
+<td><strong>Axioms.</strong> <code>#print axioms</code>; only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> or every extra named. No <code>sorry</code>; <code>native_decide</code>/extra axioms declared and justified.</td>
+<td>☐ P ☐ F ☐ U</td>
+<td>closure <code>__________</code>; exceptions <code>__________</code></td>
+</tr>
+<tr>
+<td>0.5</td>
+<td><strong>Theorem-to-statement match.</strong> Isolating file imports only Mathlib; two independent comparators confirm exact type (RH: <code>comparator</code>, <code>con-leche –compare</code>). Record versions/hashes and what was compared (universes, implicit args).</td>
+<td>☐ P ☐ F ☐ U</td>
+<td>comparator 1 <code>__________</code>; comparator 2 <code>__________</code>; diff/log <code>__________</code></td>
+</tr>
+<tr>
+<td>0.6</td>
+<td><strong>Independent checkers.</strong> Raw export checked by Lean kernel plus independent checkers (RH: <code>con-leche</code>, <code>con-ron</code>, third-party in other languages); <code>con-leche</code>/<code>con-ron</code> have formal soundness arguments relative to set theory. Name/versions/logs; inert export.</td>
+<td>☐ P ☐ F ☐ U</td>
+<td>checkers <code>__________</code>; soundness argument <code>__________</code>; log hash <code>__________</code></td>
+</tr>
+<tr>
+<td>0.7</td>
+<td><strong>What was NOT checked.</strong> Informal correctness, novelty/importance, dependent theorems, performance, etc.</td>
+<td>☐ P ☐ F ☐ U</td>
+<td><code>__________</code></td>
+</tr>
+</tbody>
+</table>
+<p>Any F/U blocks "certified"; a self-check is not an independent check.</p>
+<h2 id="3-layer-1-footprint-8-lines">3. Layer 1 — Footprint (≤ 8 lines)</h2>
+<ul>
+<li><strong>Dependencies:</strong> Mathlib commit, top modules, external libs, custom axioms. <code>__________</code></li>
+<li><strong>Critical path:</strong> 3–6 declarations in the longest chain (name, lines); where size/time concentrates. <code>__________</code></li>
+<li><strong>Novelty entry:</strong> new vs imported lemmas; lemma, definition, or reformulation; where used. <code>__________</code></li>
+<li><strong>Size / complexity:</strong> lines, declarations, files, build time, boilerplate share (RH 17M lines; FLT 13M, 29,500 used, ~7% of non-boilerplate lines from failures). <code>__________</code></li>
+<li><strong>Removal / sensitivity:</strong> stub/delete candidate lemma <code>L</code> and rebuild — if target still goes through, <code>L</code> is not load-bearing; if it fails, record where. Or weaken one hypothesis/change one constant; record survival. Test/result <code>__________</code></li>
+<li><strong>Remains unclear:</strong> semantic dependence, notation/macros, v0.1 lexical limits; rigorous version needs the elaborator. <code>__________</code></li>
+</ul>
+<h2 id="4-layer-2-narrative">4. Layer 2 — Narrative</h2>
+<ul>
+<li><strong>Reader level:</strong> ☐ expert ☐ informed non-expert ☐ curious; assumed background <code>__________</code></li>
+<li><strong>Main idea (one sentence):</strong> <code>__________</code></li>
+<li><strong>Key reduction (one paragraph):</strong> <code>__________</code></li>
+<li><strong>Delicate step (one paragraph):</strong> <code>__________</code></li>
+<li><strong>Checkable reader tasks (3–5, with pass criteria):</strong>
+  1. <code>__________</code> — pass if <code>__________</code>
+  2. <code>__________</code> — pass if <code>__________</code>
+  3. <code>__________</code> — pass if <code>__________</code>
+  4. <code>__________</code> — pass if <code>__________</code>
+  5. <code>__________</code> — pass if <code>__________</code></li>
+<li><strong>What to distrust if reading only half:</strong> <code>__________</code></li>
+<li><strong>What the digest does not cover:</strong> <code>__________</code></li>
+<li><strong>After reading, a reader should be able to:</strong> <code>__________</code></li>
+</ul>
+<h2 id="5-red-flags-any-one-stop-or-resolve-before-certification">5. Red flags (any one = stop or resolve before certification)</h2>
+<p>☐ Statement mismatch (different/stronger/weaker statement; unvetted custom statement)
+☐ Hidden assumptions (extra axioms, <code>sorry</code>, unchecked <code>native_decide</code>, hypotheses absent from statement)
+☐ Unreproducible build (author machine only; unpinned versions; local patches)
+☐ No independent check (self-check only; no second tool; no third-party checker for flagship claim)
+☐ Unclear novelty (restates known theorem; no prior-work comparison; new proof of old result, no new use)
+☐ No named human author/accountability (AI-only authorship; no signer)</p>
+<h2 id="6-author-cover-note-46-sentences">6. Author cover note (4–6 sentences)</h2>
+<p>We submit <code>________________</code> as a machine-checked result in Lean <code>___</code>/Mathlib commit <code>___</code>, with the exact statement at <code>__________</code> and a build that N people reproduced from an inert export. The proof uses only <code>__________</code>; the statement was compared with Mathlib's <code>__________</code> by <code>comparator</code> and <code>con-leche –compare</code>, and the raw export was checked by <code>__________</code>. We claim no novelty, importance, or understanding from the certificate alone; Layer 1–2 are separate and incomplete in <code>__________</code>. The named human author, <code>__________</code>, is responsible for the claim and this disclosure. Layer 0 establishes validity, not significance; consult <code>__________</code> before citing. We welcome reproduction attempts and will release <code>__________</code> on request.</p>
+<h2 id="7-reviewer-sign-off">7. Reviewer sign-off</h2>
+<p>Reviewer <code>__________</code> (role <code>__________</code>, date <code>__________</code>; not author, not vendor-paid ☐). Inspected: ☐ build ☐ statement match ☐ checker log ☐ footprint ☐ narrative. Layer 0 ☐ pass ☐ fail ☐ unknown; Layer 1 ☐ adequate ☐ thin ☐ absent; Layer 2 ☐ adequate ☐ thin ☐ absent. Verdict: ☐ certified ☐ with conditions (<code>__________</code>) ☐ not certified. Notes/signature: <code>____________________</code></p>
+<p><strong>Status caveat:</strong> certification establishes validity relative to statement and axioms, not novelty, importance, or understanding. Proposed template, not adopted.</p>
+<p>Sources: Lean FRO/Mathlib, “Lean verification of the Riemann Hypothesis” (21 Nov 2026), https://leanprover-community.github.io/blog/posts/riemann-hypothesis/; Anthropic, “Formalizing Fermat’s Last Theorem” (4 Sep 2026), https://www.anthropic.com/research/formalizing-fermats-last-theorem.</p>
+<footer>Published from the <a href="index.html">free-thought</a> project. This is a status/methodology artifact, not a claim that the Riemann proof is correct or that it was locally replayed.</footer>
+</body>
+</html>

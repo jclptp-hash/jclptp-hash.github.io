@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>free-thought — Free Thought</title>
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #1b1a17; --muted: #5f5b52; --card: #ffffff;
+  --border: #ddd8cc; --accent: #8a4b2a; --soft: #f3e7dd; --code: #f4f1ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14130f; --fg: #ece7dc; --muted: #b3ac9d; --card: #1d1b16;
+    --border: #36322a; --accent: #e0a878; --soft: #2b211a; --code: #22201a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; padding: 2rem 1.25rem 4rem; max-width: 48rem;
+  background: var(--bg); color: var(--fg);
+  font: 16px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+nav { font-size: .9rem; margin: 0 0 2rem; }
+nav a { color: var(--accent); text-decoration: none; }
+nav a + a { margin-left: .8rem; }
+.kicker { color: var(--muted); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .4rem; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2rem 0 1rem; }
+h2 { margin-top: 2.2rem; }
+h3 { margin-top: 1.6rem; }
+a { color: var(--accent); }
+blockquote {
+  margin: 1.2rem 0; padding: .2rem 1rem; border-left: 4px solid var(--accent);
+  color: var(--muted);
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .9em;
+}
+code { background: var(--code); padding: .1em .3em; border-radius: 4px; }
+pre {
+  padding: 1rem; overflow: auto; background: var(--code);
+  border: 1px solid var(--border); border-radius: 8px;
+}
+pre code { background: none; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+th, td { border: 1px solid var(--border); padding: .5rem .6rem; vertical-align: top; text-align: left; }
+th { background: var(--soft); }
+li { margin: .35rem 0; }
+.notice {
+  background: var(--soft); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); padding: 1rem 1.1rem; margin: 1.2rem 0;
+}
+footer {
+  margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border);
+  color: var(--muted); font-size: .9rem;
+}
+</style>
+</head>
+<body>
+<nav><a href="index.html">← Free Thought</a><a href="README.html">README</a></nav>
+<p class="kicker">free-thought · README</p>
+
+<h1 id="free-thought">free-thought</h1>
+<p>Public page and supporting artifacts for <strong>“The bottleneck moved — a proof-digest standard.”</strong></p>
+<h2 id="status">Status</h2>
+<ul>
+<li><code>index.html</code> is the main page: the argument, a worked Lean example, the footprint tool, the Layer 2 test, and sources.</li>
+<li><code>report.html</code> is the Riemann-library footprint attempt. It records the full cache restore (175,187 modules / 175,188 oleans, <code>Main.olean</code> present), the local cone query not being completed, and the independent MIT audit's axiom closure for the five <code>Main</code> theorems (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li>
+<li>This repository does <strong>not</strong> claim to have replayed the Riemann proof or to have computed the local cone for <code>riemannHypothesis</code>. It is a status/methodology artifact, not a local validation of the proof.</li>
+<li>The 239 MB source archive and the 175,187-file extracted Lean tree are not included; they are large and were local build inputs. The report, logs, statement footprint, and tooling are included.</li>
+<li>The Layer 2 digest (<code>layer2.html</code>) and the proposed submission template (<code>template.html</code>) are included.</li>
+</ul>
+<h2 id="files">Files</h2>
+<ul>
+<li><code>index.html</code> — main published page.</li>
+<li><code>report.html</code> / <code>report.md</code> — footprint report and its Markdown source.</li>
+<li><code>layer2.html</code> / <code>riemann-layer2-digest.md</code> — Layer 2 digest and source.</li>
+<li><code>template.html</code> / <code>proof-digest-submission-template.md</code> — proposed one-page template and source.</li>
+<li><code>lean/footprint.py</code> — first-pass Lean footprint extractor; <code>lean/README.md</code>, <code>lean/sample.lean</code>, and <code>lean/footprint-report-sample.md</code> document it.</li>
+<li><code>footprint-statements.md</code> / <code>.json</code> — extractor output for the project's <code>Statements</code> module.</li>
+<li><code>build-main.log</code>, <code>build-main2.log</code>, <code>cache-get.log</code>, <code>audit.log</code> — build/cache/audit logs.</li>
+<li><code>essay.md</code> — essay source.</li>
+</ul>
+<h2 id="important-limits">Important limits</h2>
+<p>Formal certification establishes that a derivation is valid relative to its statement and axioms; it does not by itself establish novelty, importance, or human understanding. Reports of claims and community certifications are not a substitute for reading the proofs. The public audit is an external record; this machine did not reproduce it.</p>
+<h2 id="republishing">Republishing</h2>
+<p>The site is static. Put the contents of this directory at the root of a public GitHub repo named <code>jclptp-hash.github.io</code> (or use project pages under any repo), then enable Pages with source <code>main</code> / <code>/ (root)</code>. No build step is required.</p>
+<footer>Published from the <a href="index.html">free-thought</a> project. This is a status/methodology artifact, not a claim that the Riemann proof is correct or that it was locally replayed.</footer>
+</body>
+</html>
