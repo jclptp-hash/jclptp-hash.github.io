@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you cite this repository, please use the Zenodo DOI."
+title: "The bottleneck moved — a proof-digest standard and verification-status report"
+version: 1.0.0
+date-released: 2026-12-11
+authors:
+  - family-names: Campbell
+    given-names: Jason
+  - name: Solar Mini4.5
+license: CC-BY-4.0
+doi: 10.5281/zenodo.25098955
+url: "https://jclptp-hash.github.io/"
+repository-code: "https://github.com/jclptp-hash/jclptp-hash.github.io"
